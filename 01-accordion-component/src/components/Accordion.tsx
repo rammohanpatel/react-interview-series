@@ -1,64 +1,56 @@
 import {useState} from 'react';
 
 export default function Accordion() {
-  const [isOpen, setIsOpen] = useState([false,false,false]);
-  return (
-    <div className='accordion-container'>
-      <div>
-        <div>
-          HTML{' '}
-          <button onClick={()=>setIsOpen((prev)=>prev.map((item, i)=> i===0?!item:item))}>
-          <span
-            aria-hidden={true}
-            className={`accordion-icon ${isOpen[0] ? 'accordion-icon--rotated':''}`}
-          />
-          </button>
-        </div>
-        {isOpen[0] && (
-            <div>
-              The HyperText Markup Language or HTML is the
-              standard markup language for documents designed to
-              be displayed in a web browser.
-            </div>
-        )}
-      </div>
-      <div>
-        <div>
-          CSS{' '}
-          <button onClick={()=>setIsOpen((prev)=>prev.map((item,i)=> i===1?!item:item))}>
-          <span
-            aria-hidden={true}
-            className={`accordion-icon ${isOpen[1] ? 'accordion-icon--rotated':''}`}
-          />
-          </button>
-        </div>
-        {isOpen[1] && (
-          <div>
-            Cascading Style Sheets is a style sheet language
+
+  const listOfAccordions = [
+    {
+        title:'HTML',
+        content: `The HyperText Markup Language or HTML is the standard markup language
+         for documents designed to be displayed in a web browser.`
+    },
+    {
+        title:'CSS',
+        content: `Cascading Style Sheets is a style sheet language
             used for describing the presentation of a document
-            written in a markup language such as HTML or XML.
-          </div>
-        )}
-      </div>
-      <div>
-        <div>
-          JavaScript{' '}
-          <button onClick={()=>setIsOpen((prev)=> prev.map((item,i)=> i===2?!item:item))}>
-          <span
-            aria-hidden={true}
-            className={`accordion-icon ${isOpen[2] ? 'accordion-icon--rotated':''}`}
-          />
-          </button>
-        </div>
-        {isOpen[2] && (
-          <div>
-            JavaScript, often abbreviated as JS, is a
+            written in a markup language such as HTML or XML.`
+    },
+    {
+        title:'JS',
+        content: `JavaScript, often abbreviated as JS, is a
             programming language that is one of the core
             technologies of the World Wide Web, alongside HTML
-            and CSS.
-          </div>
-        )}
-      </div>
+            and CSS.`
+    }
+  ]
+
+  const [isOpen, setIsOpen] = useState(Array(listOfAccordions.length).fill(false));
+
+  const handleAccordionToggle = (index:number)=>{
+    setIsOpen(prev=> prev.map((key,i)=>i===index?!key:key))
+  }
+
+  return (
+    <div className='accordion-container'>
+        {
+            listOfAccordions.map((item,index)=>(
+                <div key={index}>
+                    <div>
+                        {item.title}{' '}
+                        <button onClick={()=> handleAccordionToggle(index)}>
+                            <span
+                                aria-hidden={true}
+                                className={`accordion-icon ${isOpen[index] ? 'accordion-icon--rotated':''}`}
+                            />
+                        </button>
+                    </div>
+                    {isOpen[index] && (
+                        <div>
+                            {item.content}
+                        </div>
+                    )}
+                </div>
+            ))
+        }
     </div>
   );
 }
